@@ -47,6 +47,9 @@ function launchEnv(userDataDir: string, headful: boolean): NodeJS.ProcessEnv {
   return {
     ...cleanEnv,
     NODE_ENV: 'development',
+    // Why: restart specs bypass the shared fixture but still rely on English
+    // accessible names in the existing E2E assertions.
+    ORCA_E2E_LOCALE: cleanEnv.ORCA_E2E_LOCALE ?? 'en',
     ORCA_E2E_USER_DATA_DIR: userDataDir,
     ...(headful ? { ORCA_E2E_HEADFUL: '1' } : { ORCA_E2E_HEADLESS: '1' })
   }

@@ -11,6 +11,7 @@ import {
 import { applyDocumentTheme } from './lib/document-theme'
 import { shouldEnableReactGrab } from './lib/react-grab-dev-gate'
 import { initI18n } from './i18n'
+import { e2eConfig } from './lib/e2e-config'
 import { t } from '../../shared/i18n'
 
 recordRendererCrashBreadcrumb('renderer_bootstrap_started', { dev: import.meta.env.DEV })
@@ -35,7 +36,7 @@ if (!rootElement) {
   throw new Error('Renderer root element not found.')
 }
 
-initI18n('zh-CN').then(() => {
+initI18n(e2eConfig.locale ?? 'zh-CN').then(() => {
   createRoot(rootElement).render(
     <StrictMode>
       <RecoverableRenderErrorBoundary
