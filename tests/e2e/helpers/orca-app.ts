@@ -224,6 +224,9 @@ export const test = base.extend<OrcaTestFixtures, OrcaWorkerFixtures>({
       env: {
         ...cleanEnv,
         NODE_ENV: 'development',
+        // Why: Orca China defaults to Chinese, while existing E2E assertions
+        // intentionally locate the app by its English accessible names.
+        ORCA_E2E_LOCALE: cleanEnv.ORCA_E2E_LOCALE ?? 'en',
         ORCA_E2E_USER_DATA_DIR: userDataDir,
         ...(process.env.ORCA_E2E_SSH_LOCALHOST === '1' && !cleanEnv.ORCA_RELAY_PATH
           ? { ORCA_RELAY_PATH: path.join(process.cwd(), 'out', 'relay') }

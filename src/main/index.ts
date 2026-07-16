@@ -133,6 +133,8 @@ import {
 import type { AgentStatusState } from '../shared/agent-status-types'
 import { KeybindingService } from './keybindings/keybinding-service'
 import { applyElectronProxySettings } from './network/proxy-settings'
+import { getMainE2EConfig } from './e2e-config'
+import { setLocale } from '../shared/i18n'
 
 let mainWindow: BrowserWindow | null = null
 /** Whether a manual app.quit() (Cmd+Q, etc.) is in progress. Shared with the
@@ -230,6 +232,12 @@ installUncaughtPipeErrorGuard()
 // electron. The daemon inherits `process.env` via fork (daemon-init.ts:93).
 process.env.ORCA_APP_VERSION = app.getVersion()
 patchPackagedProcessPath()
+const mainE2ELocale = getMainE2EConfig().locale
+if (mainE2ELocale) {
+  // Why: menu labels are built in the main process, while E2E locators are
+  // authored against English. Keep main-process i18n aligned with renderer i18n.
+  setLocale(mainE2ELocale)
+}
 // Why: patchPackagedProcessPath seeds a minimal list of well-known system
 // dirs synchronously so early IPC (e.g. preflight before the shell spawn
 // completes) doesn't miss homebrew/nix. Kick off the login-shell probe in

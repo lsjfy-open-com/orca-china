@@ -20,6 +20,7 @@ vi.mock('electron', () => ({
 }))
 
 import { getNextDefaultOnAppearanceSettingValue, registerAppMenu } from './register-app-menu'
+import { setLocale } from '../../shared/i18n'
 
 const isMac = process.platform === 'darwin'
 
@@ -66,6 +67,7 @@ describe('registerAppMenu', () => {
   })
 
   beforeEach(() => {
+    setLocale('en')
     buildFromTemplateMock.mockReset()
     setApplicationMenuMock.mockReset()
     getFocusedWindowMock.mockReset()

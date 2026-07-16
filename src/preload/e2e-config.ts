@@ -12,5 +12,6 @@ const preloadEnv = (
 export const preloadE2EConfig = createE2EConfig({
   headless: process.env.ORCA_E2E_HEADLESS === '1',
   exposeStore: preloadEnv?.VITE_EXPOSE_STORE,
-  userDataDir: process.env.ORCA_E2E_USER_DATA_DIR ?? null
+  userDataDir: process.env.ORCA_E2E_USER_DATA_DIR ?? null,
+  locale: process.env.ORCA_E2E_LOCALE ?? null
 })

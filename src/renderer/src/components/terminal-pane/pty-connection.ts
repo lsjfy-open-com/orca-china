@@ -116,7 +116,7 @@ type E2eTerminalPtyDataInjectionWindow = Window & {
 const e2eTerminalPtyDataInjectors = new Map<string, (data: string) => void>()
 
 function exposeE2eTerminalPtyDataInjection(): void {
-  if (!e2eConfig.exposeStore || typeof window === 'undefined') {
+  if (!e2eConfig.enabled || typeof window === 'undefined') {
     return
   }
   // Why: a real PTY can coalesce tiny TUI redraws before E2E sees them. This
@@ -139,7 +139,7 @@ function registerE2eTerminalPtyDataInjection(
   paneKey: string,
   inject: (data: string) => void
 ): () => void {
-  if (!e2eConfig.exposeStore) {
+  if (!e2eConfig.enabled) {
     return () => {}
   }
   exposeE2eTerminalPtyDataInjection()

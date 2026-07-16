@@ -39,19 +39,21 @@ test.describe('Setup guide sidebar entry', () => {
     await orcaPage
       .getByRole('button', { name: /^Tasks/ })
       .first()
-      .click()
+      // Why: this regression checks sidebar visibility state, not pointer
+      // hit-testing; headless Chromium can keep this animated row "unstable".
+      .click({ force: true })
     await expect
       .poll(async () => getStoreState<string>(orcaPage, 'activeView'), { timeout: 5_000 })
       .toBe('tasks')
     await orcaPage.waitForTimeout(500)
 
-    await orcaPage.getByRole('button', { name: /^Automations$/ }).click()
+    await orcaPage.getByRole('button', { name: /^Automations$/ }).click({ force: true })
     await expect
       .poll(async () => getStoreState<string>(orcaPage, 'activeView'), { timeout: 5_000 })
       .toBe('automations')
     await orcaPage.waitForTimeout(500)
 
-    await orcaPage.getByRole('button', { name: /^Orca Mobile/ }).click()
+    await orcaPage.getByRole('button', { name: /^Orca Mobile/ }).click({ force: true })
     await expect
       .poll(async () => getStoreState<string>(orcaPage, 'activeView'), { timeout: 5_000 })
       .toBe('mobile')
